@@ -1,0 +1,27 @@
+name: Create a release in Octopus
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  create_release:
+    runs-on: ubuntu-latest
+    name: Create a release in Octopus
+    permissions:
+      # Add any additional permissions your job requires here
+      id-token: write # This is required to obtain the ID token from GitHub Actions
+      contents: read # For example: this is required to check out code, remove if not needed
+    steps:
+      - name: Log into Octopus
+        uses: OctopusDeploy/login@v1
+        with:
+          server: https://octopus-operations.octopus.app
+          service_account_id: fe8ddee1-f26d-45bd-8bde-d3de043dec01
+
+      - name: Create Octopus release
+        uses: OctopusDeploy/create-release-action@v3
+        with:
+          space: Dom
+          project: C#Test
